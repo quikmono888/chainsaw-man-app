@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Teko:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', sans-serif;
+    --font-display: 'Teko', sans-serif;
+
+    /* Dark Grunge / Neon Theme */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 95%;
+    
+    --primary: 0 100% 62%; /* Neon Red */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    
+    --accent: 0 100% 50%; /* Deep Blood Red */
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 100% 62%;
+
+    --radius: 0.25rem; /* Sharp edges for aggressive look */
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-family: var(--font-sans);
+    /* Subtle vignette/grunge background effect */
+    background-image: radial-gradient(circle at center, hsl(0, 0%, 8%) 0%, hsl(0, 0%, 2%) 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  .neon-text {
+    text-shadow: 0 0 5px hsl(var(--primary) / 0.5), 0 0 10px hsl(var(--primary) / 0.3);
+  }
+  
+  .neon-box {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.2), inset 0 0 5px hsl(var(--primary) / 0.1);
+  }
+
+  .neon-box-active {
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.6), inset 0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .grunge-border {
+    position: relative;
+  }
+  
+  .grunge-border::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      hsl(var(--primary) / 0.1) 10px,
+      hsl(var(--primary) / 0.1) 20px
+    );
+    z-index: -1;
+    border-radius: calc(var(--radius) + 2px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .grunge-border:hover::after {
+    opacity: 1;
+  }
+
+  /* Custom Scrollbar for panels */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
